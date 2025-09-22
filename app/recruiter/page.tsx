@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Select } from "@/components/ui/select"
 import { Logo } from "@/components/ui/logo"
 import { AuthWrapper } from "@/components/auth/auth-wrapper"
+import { AppStoreLinks } from "@/components/ui/app-store-links"
 import { LogOut, Users, CheckCircle } from "lucide-react"
 
 interface Subscriber {
@@ -248,6 +249,19 @@ function RecruiterPageContent() {
                 </div>
               )}
             </div>
+          </CardContent>
+        </Card>
+
+        {/* App Store Links */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">Share RukaPay App</CardTitle>
+            <CardDescription>
+              Help your subscribers download the official RukaPay app
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <AppStoreLinks variant="detailed" />
           </CardContent>
         </Card>
       </main>
