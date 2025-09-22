@@ -97,7 +97,7 @@ export class SmsService {
       ? 'https://play.google.com/store/apps/details?id=com.rhinopaymentservices.rukapay'
       : 'https://apps.apple.com/ug/app/rukapay/id6748399426';
 
-    const message = `Hello ${firstName}! 🎉 Welcome to RukaPay! 
+    const message = `Hello ${firstName}! Welcome to RukaPay! 
 
 Download our official app to start sending and receiving money instantly:
 ${appStoreLink}
@@ -126,7 +126,7 @@ Need help? Contact us at info@rukapay.co.ug`;
     phoneNumber: string,
     firstName: string
   ): Promise<SmsResponse> {
-    const message = `Hello ${firstName}! 🎉 Welcome to RukaPay! 
+    const message = `Hello ${firstName}! Welcome to RukaPay! 
 
 Download our official app for seamless payments:
 
