@@ -49,7 +49,38 @@ yarn dev
 - Install as PWA for native app experience
 
 ## Production Deployment
+
+### Vercel Deployment (Recommended)
+
+1. **Set up Environment Variables in Vercel:**
+   - Go to your Vercel project dashboard
+   - Navigate to Settings → Environment Variables
+   - Add the following variables:
+     ```
+     DATABASE_URL=your-production-database-url
+     NEXTAUTH_SECRET=your-secret-key
+     NEXTAUTH_URL=https://your-domain.vercel.app
+     ADMIN_EMAIL=admin@rukapay.co.ug
+     ADMIN_PASSWORD=your-secure-admin-password
+     ADMIN_NAME=Admin User
+     ```
+
+2. **Database Setup:**
+   - Use a managed PostgreSQL service (Neon, Supabase, Railway, etc.)
+   - Run migrations: `yarn db:deploy` (or set up automatic migrations)
+
+3. **Deploy:**
+   - Connect your GitHub repository to Vercel
+   - Vercel will automatically build and deploy
+   - The build process now includes `prisma generate` automatically
+
+### Manual Deployment
 1. Set up a proper database (PostgreSQL/MySQL)
 2. Update `DATABASE_URL` in environment
 3. Set `NEXTAUTH_URL` to your production domain
 4. Run `yarn build && yarn start`
+
+### Migration Commands
+- **Development**: `yarn db:migrate` (creates and applies migrations)
+- **Production**: `yarn db:deploy` (applies existing migrations only)
+- **Generate Client**: `yarn db:generate` (generates Prisma client)

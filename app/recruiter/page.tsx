@@ -81,7 +81,7 @@ function RecruiterPageContent() {
         const error = await response.json()
         alert(error.message || "Failed to add subscriber")
       }
-    } catch (error) {
+    } catch {
       alert("An error occurred. Please try again.")
     } finally {
       setIsLoading(false)

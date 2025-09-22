@@ -69,7 +69,7 @@ function AdminPageContent() {
         const error = await response.json()
         alert(error.message || "Failed to create recruiter")
       }
-    } catch (error) {
+    } catch {
       alert("An error occurred. Please try again.")
     } finally {
       setIsLoading(false)
