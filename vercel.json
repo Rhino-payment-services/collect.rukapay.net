@@ -1,6 +1,6 @@
 {
   "framework": "nextjs",
-  "buildCommand": "yarn build:vercel",
+  "buildCommand": "yarn build:vercel && yarn db:seed",
   "installCommand": "yarn install",
   "outputDirectory": ".next",
   "build": {

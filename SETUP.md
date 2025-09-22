@@ -72,7 +72,7 @@ yarn dev
 3. **Deploy:**
    - Connect your GitHub repository to Vercel
    - Vercel will automatically build and deploy
-   - The build process now includes `prisma generate` automatically
+   - The build process includes `prisma generate` and admin user creation automatically
 
 ### Manual Deployment
 1. Set up a proper database (PostgreSQL/MySQL)
