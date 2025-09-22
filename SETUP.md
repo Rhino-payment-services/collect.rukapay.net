@@ -14,6 +14,9 @@ cp env.template .env.local
 Edit `.env.local` and set:
 - `NEXTAUTH_SECRET`: Generate a random string (you can use: `openssl rand -base64 32`)
 - `NEXTAUTH_URL`: Set to your domain (use `http://localhost:3000` for development)
+- `ADMIN_EMAIL`: Admin user email (default: admin@rukapay.co.ug)
+- `ADMIN_PASSWORD`: Secure admin password (⚠️ **Required for security**)
+- `ADMIN_NAME`: Admin user display name (default: Admin User)
 
 ## 3. Set up Database and Admin User
 ```bash
@@ -22,9 +25,12 @@ yarn setup
 
 This creates:
 - Database tables
-- Initial admin user with credentials:
-  - **Email**: admin@rukapay.com
-  - **Password**: admin123
+- Initial admin user with credentials from your `.env.local`:
+  - **Email**: Value from `ADMIN_EMAIL`
+  - **Password**: Value from `ADMIN_PASSWORD`
+  - **Name**: Value from `ADMIN_NAME`
+
+⚠️ **Security Note**: Always set a secure `ADMIN_PASSWORD` in your `.env.local` file. The script will warn you if you're using the default password.
 
 ## 4. Start Development Server
 ```bash
