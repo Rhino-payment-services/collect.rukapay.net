@@ -64,6 +64,11 @@ EGOSMS_PASSWORD=your_egosms_password
 EGOSMS_SENDER_ID=your_sender_id
 ```
 
+**Important Notes:**
+- Set these as **Environment Variables** (not Secrets) in Vercel
+- Make sure to set them for **Production**, **Preview**, and **Development** environments
+- The `DATABASE_URL` should be your actual database connection string
+
 ## Step 4: Database Migrations
 
 ### Automatic Migration (Recommended)
