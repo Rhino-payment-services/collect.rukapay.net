@@ -108,12 +108,20 @@ If you want to set up automatic migrations, you can add a build hook:
 
 1. **Access Your App:**
    - Go to your Vercel URL: `https://your-project-name.vercel.app`
-   - The admin user should be automatically created
+   - The admin user is automatically created during deployment
 
 2. **Verify Admin Access:**
    - Go to `/admin`
-   - Login with your admin credentials
+   - Login with your admin credentials (from environment variables)
    - Create recruiter accounts
+
+3. **Admin User Creation:**
+   - The admin user is created automatically during the build process
+   - Uses credentials from your environment variables:
+     - `ADMIN_EMAIL`: Admin email address
+     - `ADMIN_PASSWORD`: Admin password
+     - `ADMIN_NAME`: Admin display name
+   - If admin already exists, the script will skip creation
 
 ## Troubleshooting
 

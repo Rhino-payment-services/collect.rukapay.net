@@ -23,7 +23,7 @@ async function createAdminUser() {
     })
 
     if (existingAdmin) {
-      console.log('Admin user already exists:', existingAdmin.email)
+      console.log('✅ Admin user already exists:', existingAdmin.email)
       return
     }
 
@@ -46,6 +46,12 @@ async function createAdminUser() {
     console.log('   Please change the password after first login.')
   } catch (error) {
     console.error('❌ Error creating admin user:', error)
+    // Don't exit with error code in production to avoid breaking deployment
+    if (process.env.NODE_ENV === 'production') {
+      console.log('⚠️  Continuing deployment despite admin user creation error...')
+    } else {
+      process.exit(1)
+    }
   } finally {
     await prisma.$disconnect()
   }
