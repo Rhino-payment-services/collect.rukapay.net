@@ -1,11 +1,17 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getServerSession } from "next-auth/next"
 import { authOptions } from "@/lib/auth"
-import { prisma } from "@/lib/prisma"
+import { prisma, testDatabaseConnection } from "@/lib/prisma"
 import { smsService } from "@/lib/sms"
 
 export async function GET(request: NextRequest) {
   try {
+    // Test database connection first
+    const dbConnected = await testDatabaseConnection()
+    if (!dbConnected) {
+      return NextResponse.json({ message: "Database connection failed" }, { status: 500 })
+    }
+
     const session = await getServerSession(authOptions)
     
     if (!session || session.user.role !== "RECRUITER") {
@@ -74,6 +80,12 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    // Test database connection first
+    const dbConnected = await testDatabaseConnection()
+    if (!dbConnected) {
+      return NextResponse.json({ message: "Database connection failed" }, { status: 500 })
+    }
+
     const session = await getServerSession(authOptions)
     
     if (!session || session.user.role !== "RECRUITER") {
