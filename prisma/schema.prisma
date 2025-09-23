@@ -26,14 +26,15 @@ model User {
 }
 
 model Subscriber {
-  id          String   @id @default(cuid())
-  firstName   String
-  middleName  String?
-  lastName    String
-  phoneNumber String
-  deviceType  String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id             String   @id @default(cuid())
+  firstName      String
+  middleName     String?
+  lastName       String
+  phoneNumber    String
+  deviceType     String
+  collectionType String   @default("SUBSCRIBER") // SUBSCRIBER or MERCHANT
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
   
   // Relations
   recruiterId String

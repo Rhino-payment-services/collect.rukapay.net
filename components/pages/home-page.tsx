@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Logo } from "@/components/ui/logo"
+import { AppStoreLinks } from "@/components/ui/app-store-links"
 import { UserPlus, Users } from "lucide-react"
 
 export function HomePage() {
@@ -73,7 +74,7 @@ export function HomePage() {
         </Card>
 
         <div className="text-center">
-          <div className="flex items-center justify-center gap-4 text-sm text-gray-500">
+          <div className="flex items-center justify-center gap-4 text-sm text-gray-500 mb-6">
             <div className="flex items-center gap-1">
               <Users className="h-4 w-4" />
               <span>Mobile Friendly</span>
@@ -83,6 +84,9 @@ export function HomePage() {
               <span>PWA Ready</span>
             </div>
           </div>
+          
+          {/* App Store Links */}
+          <AppStoreLinks variant="compact" showTitle={false} />
         </div>
       </div>
     </div>

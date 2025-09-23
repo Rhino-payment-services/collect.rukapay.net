@@ -94,22 +94,87 @@ export class SmsService {
     deviceType: 'ANDROID' | 'IOS'
   ): Promise<SmsResponse> {
     const appStoreLink = deviceType === 'ANDROID' 
-      ? 'https://play.google.com/store/apps/details?id=com.rukapay.app'
-      : 'https://apps.apple.com/app/rukapay/id123456789';
+      ? 'https://play.google.com/store/apps/details?id=com.rhinopaymentservices.rukapay'
+      : 'https://apps.apple.com/ug/app/rukapay/id6748399426';
 
-    const message = `Hello ${firstName}! 🎉 Welcome to RukaPay! 
+    const message = `Hello ${firstName}! Welcome to RukaPay! 
 
-Download our app to start sending and receiving money instantly:
+Download our official app to start sending and receiving money instantly:
 ${appStoreLink}
 
-Join thousands of users enjoying secure, fast mobile payments. 
+Features:
+💳 Multiple payment methods (MTN, Airtel, Bank)
+📱 Tap-to-Pay with QR codes
+🔐 Bank-level security
+⚡ Real-time transactions
 
-Need help? Contact us at support@rukapay.com`;
+Join thousands of users enjoying secure, fast mobile payments! 
+
+Need help? Contact us at info@rukapay.co.ug`;
 
     return this.sendSms({
       number: phoneNumber,
       message,
       priority: '1', // High priority for invitations
+    });
+  }
+
+  /**
+   * Send welcome SMS with both app store links
+   */
+  async sendWelcomeSms(
+    phoneNumber: string,
+    firstName: string
+  ): Promise<SmsResponse> {
+    const message = `Hello ${firstName}! Welcome to RukaPay! 
+
+Download our official app for seamless payments:
+
+📱 Android: https://play.google.com/store/apps/details?id=com.rhinopaymentservices.rukapay
+🍎 iOS: https://apps.apple.com/ug/app/rukapay/id6748399426
+
+Features:
+💳 Multiple payment methods (MTN, Airtel, Bank)
+📱 Tap-to-Pay with QR codes
+🔐 Bank-level security
+⚡ Real-time transactions
+
+Join thousands of users enjoying secure, fast mobile payments! 
+
+Need help? Contact us at info@rukapay.co.ug`;
+
+    return this.sendSms({
+      number: phoneNumber,
+      message,
+      priority: '1',
+    });
+  }
+
+  /**
+   * Send promotional SMS about app features
+   */
+  async sendPromotionalSms(
+    phoneNumber: string,
+    firstName: string,
+    promotion: string
+  ): Promise<SmsResponse> {
+    const message = `Hi ${firstName}! 🚀 ${promotion}
+
+Download RukaPay app for:
+💳 Multiple payment methods (MTN, Airtel, Bank)
+📱 Tap-to-Pay with QR codes
+🔐 Bank-level security
+⚡ Real-time transactions
+
+📱 Android: https://play.google.com/store/apps/details?id=com.rhinopaymentservices.rukapay
+🍎 iOS: https://apps.apple.com/ug/app/rukapay/id6748399426
+
+Start your seamless payment journey today!`;
+
+    return this.sendSms({
+      number: phoneNumber,
+      message,
+      priority: '0',
     });
   }
 
