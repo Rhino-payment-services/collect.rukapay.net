@@ -32,9 +32,13 @@ export const metadata: Metadata = {
     description: "Mobile app for ground agents to collect subscriber information",
   },
   icons: {
-    icon: "/rukapay-logo.png",
-    shortcut: "/rukapay-logo.png",
-    apple: "/rukapay-logo.png",
+    icon: [
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/rukapay-logo.png", sizes: "192x192", type: "image/png" }
+    ],
+    shortcut: "/favicon-16x16.png",
+    apple: "/apple-touch-icon.png",
   },
 };
 
@@ -58,7 +62,9 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="RukaPay Collect" />
-        <link rel="apple-touch-icon" href="/rukapay-logo.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}

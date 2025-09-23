@@ -4,7 +4,7 @@ import { authOptions } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { smsService } from "@/lib/sms"
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const session = await getServerSession(authOptions)
     
@@ -12,13 +12,36 @@ export async function GET() {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 })
     }
 
+    const { searchParams } = new URL(request.url)
+    const page = parseInt(searchParams.get('page') || '1')
+    const limit = parseInt(searchParams.get('limit') || '10')
+    const collectionType = searchParams.get('type') || 'ALL'
+    const skip = (page - 1) * limit
+
+    // Build where clause
+    const whereClause: {
+      recruiterId: string
+      collectionType?: string
+    } = {
+      recruiterId: session.user.id
+    }
+
+    if (collectionType !== 'ALL') {
+      whereClause.collectionType = collectionType
+    }
+
+    // Get total count for pagination
+    const totalCount = await prisma.subscriber.count({
+      where: whereClause
+    })
+
     const subscribers = await prisma.subscriber.findMany({
-      where: {
-        recruiterId: session.user.id
-      },
+      where: whereClause,
       orderBy: {
         createdAt: "desc"
-      }
+      },
+      skip,
+      take: limit
     })
 
     const formattedSubscribers = subscribers.map((subscriber) => ({
@@ -28,10 +51,21 @@ export async function GET() {
       lastName: subscriber.lastName,
       phoneNumber: subscriber.phoneNumber,
       deviceType: subscriber.deviceType,
+      collectionType: subscriber.collectionType,
       createdAt: subscriber.createdAt.toISOString()
     }))
 
-    return NextResponse.json(formattedSubscribers)
+    return NextResponse.json({
+      subscribers: formattedSubscribers,
+      pagination: {
+        page,
+        limit,
+        totalCount,
+        totalPages: Math.ceil(totalCount / limit),
+        hasNextPage: page < Math.ceil(totalCount / limit),
+        hasPrevPage: page > 1
+      }
+    })
   } catch (error) {
     console.error("Error fetching subscribers:", error)
     return NextResponse.json({ message: "Internal server error" }, { status: 500 })
@@ -46,9 +80,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 })
     }
 
-    const { firstName, middleName, lastName, phoneNumber, deviceType } = await request.json()
+    const { firstName, middleName, lastName, phoneNumber, deviceType, collectionType } = await request.json()
 
-    if (!firstName || !lastName || !phoneNumber || !deviceType) {
+    if (!firstName || !lastName || !phoneNumber || !deviceType || !collectionType) {
       return NextResponse.json({ message: "Missing required fields" }, { status: 400 })
     }
 
@@ -69,6 +103,7 @@ export async function POST(request: NextRequest) {
         lastName,
         phoneNumber,
         deviceType: deviceType as "ANDROID" | "IOS",
+        collectionType: collectionType as "SUBSCRIBER" | "MERCHANT",
         recruiterId: session.user.id
       }
     })
@@ -100,6 +135,7 @@ export async function POST(request: NextRequest) {
       lastName: subscriber.lastName,
       phoneNumber: subscriber.phoneNumber,
       deviceType: subscriber.deviceType,
+      collectionType: subscriber.collectionType,
       createdAt: subscriber.createdAt.toISOString()
     }, { status: 201 })
   } catch (error) {

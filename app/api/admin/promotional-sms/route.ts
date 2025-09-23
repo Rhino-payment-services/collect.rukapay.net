@@ -19,7 +19,9 @@ export async function POST(request: NextRequest) {
     }
 
     // Get subscribers based on target recruiters
-    let whereClause: any = {}
+    const whereClause: {
+      recruiterId?: { in: string[] }
+    } = {}
     
     if (targetRecruiters && targetRecruiters.length > 0) {
       whereClause.recruiterId = { in: targetRecruiters }
@@ -134,14 +136,30 @@ export async function GET() {
       by: ['recruiterId'],
       _count: {
         recruiterId: true
-      },
-      include: {
-        recruiter: {
-          select: {
-            name: true,
-            email: true
-          }
+      }
+    })
+
+    // Get recruiter details separately
+    const recruiterIds = subscribersByRecruiter.map(item => item.recruiterId)
+    const recruiters = await prisma.user.findMany({
+      where: {
+        id: {
+          in: recruiterIds
         }
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true
+      }
+    })
+
+    // Combine the data
+    const subscribersByRecruiterWithDetails = subscribersByRecruiter.map(item => {
+      const recruiter = recruiters.find(r => r.id === item.recruiterId)
+      return {
+        ...item,
+        recruiter: recruiter || null
       }
     })
 
@@ -154,7 +172,7 @@ export async function GET() {
 
     return NextResponse.json({
       totalSubscribers,
-      subscribersByRecruiter,
+      subscribersByRecruiter: subscribersByRecruiterWithDetails,
       subscribersByDevice
     })
 
