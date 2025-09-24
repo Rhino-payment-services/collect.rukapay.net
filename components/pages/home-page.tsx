@@ -45,7 +45,7 @@ export function HomePage() {
             height={80} 
             showText={true}
           />
-          <h1 className="text-3xl font-bold text-gray-900">Collect</h1>
+          <h1 className="text-3xl font-bold text-gray-900">RukaProof</h1>
           <p className="mt-2 text-gray-600">
             Mobile app for ground agents to collect subscriber information
           </p>
@@ -53,7 +53,7 @@ export function HomePage() {
 
         <Card>
           <CardHeader className="text-center">
-            <CardTitle>Welcome to RukaPay Collect</CardTitle>
+            <CardTitle>Welcome to RukaProof</CardTitle>
             <CardDescription>
               Sign in to access your account
             </CardDescription>
