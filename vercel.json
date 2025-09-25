@@ -1,6 +1,6 @@
 {
   "framework": "nextjs",
-  "buildCommand": "yarn build:vercel && yarn db:seed",
+  "buildCommand": "yarn build:vercel && yarn db:deploy",
   "installCommand": "yarn install",
   "outputDirectory": ".next",
   "build": {
@@ -13,5 +13,8 @@
       "maxDuration": 30
     }
   },
-  "regions": ["iad1"]
+  "regions": ["iad1"],
+  "env": {
+    "NODE_ENV": "production"
+  }
 }

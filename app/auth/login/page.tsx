@@ -53,7 +53,7 @@ export default function LoginPage() {
               height={60} 
               showText={true}
             />
-            <h2 className="text-2xl font-bold text-gray-900">Collect</h2>
+            <h2 className="text-2xl font-bold text-gray-900">RukaProof</h2>
             <p className="text-gray-600 mt-2">
               Sign in to your account
             </p>

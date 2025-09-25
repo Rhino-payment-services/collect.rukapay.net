@@ -1,5 +1,5 @@
 {
-  "name": "collect.rukapay.net",
+  "name": "rukaproof",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -13,6 +13,7 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "node scripts/setup-admin.js",
+    "db:migrate-manual": "node scripts/apply-migration.js",
     "icons": "node scripts/generate-pwa-icons.js",
     "setup": "yarn db:generate && yarn db:push && yarn icons && node scripts/setup-admin.js",
     "postinstall": "prisma generate",

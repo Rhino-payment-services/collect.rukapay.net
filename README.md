@@ -1,4 +1,4 @@
-# RukaPay Collect
+# RukaProof
 
 A mobile-friendly Progressive Web App (PWA) for ground agents to collect subscriber information for RukaPay.
 

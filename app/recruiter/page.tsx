@@ -166,7 +166,7 @@ function RecruiterPageContent() {
             <div className="flex items-center">
               <Logo width={24} height={24} />
               <h1 className="ml-2 text-lg font-semibold text-gray-900">
-                Collect
+                RukaProof
               </h1>
             </div>
             <Button

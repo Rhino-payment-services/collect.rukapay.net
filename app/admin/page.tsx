@@ -88,7 +88,7 @@ function AdminPageContent() {
             <div className="flex items-center">
               <Logo width={32} height={32} />
               <h1 className="ml-2 text-xl font-semibold text-gray-900">
-                Collect - Admin Panel
+                RukaProof - Admin Panel
               </h1>
             </div>
             <Button

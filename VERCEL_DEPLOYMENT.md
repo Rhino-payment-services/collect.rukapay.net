@@ -1,6 +1,6 @@
 # Vercel Deployment Guide
 
-This guide will help you deploy the collect.rukapay.net application to Vercel with proper database setup and migrations.
+This guide will help you deploy the RukaProof application to Vercel with proper database setup and migrations.
 
 ## Prerequisites
 

@@ -1,8 +1,8 @@
-# RukaPay Collect - SMS Integration Setup
+# RukaProof - SMS Integration Setup
 
 ## Overview
 
-The RukaPay Collect application now includes SMS functionality to automatically send app store links to subscribers based on their device type (Android/iOS).
+The RukaProof application now includes SMS functionality to automatically send app store links to subscribers based on their device type (Android/iOS).
 
 ## Features Implemented
 

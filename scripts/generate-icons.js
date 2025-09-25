@@ -1,7 +1,7 @@
 const fs = require('fs')
 const path = require('path')
 
-// Create a simple SVG icon for RukaPay Collect
+// Create a simple SVG icon for RukaProof
 const svgIcon = `
 <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
   <rect width="512" height="512" fill="#2563eb" rx="64"/>
@@ -11,7 +11,7 @@ const svgIcon = `
   <circle cx="296" cy="300" r="8" fill="#2563eb"/>
   <rect x="220" y="320" width="72" height="4" rx="2" fill="#2563eb"/>
   <text x="256" y="420" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="24" font-weight="bold">RukaPay</text>
-  <text x="256" y="450" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="16">Collect</text>
+  <text x="256" y="450" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="16">Proof</text>
 </svg>
 `
 

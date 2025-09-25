@@ -103,10 +103,10 @@ Download our official app to start sending and receiving money instantly:
 ${appStoreLink}
 
 Features:
-💳 Multiple payment methods (MTN, Airtel, Bank)
-📱 Tap-to-Pay with QR codes
-🔐 Bank-level security
-⚡ Real-time transactions
+- Multiple payment methods (MTN, Airtel, Bank)
+- Tap-to-Pay with QR codes
+- Bank-level security
+- Real-time transactions
 
 Join thousands of users enjoying secure, fast mobile payments! 
 
@@ -130,14 +130,14 @@ Need help? Contact us at info@rukapay.co.ug`;
 
 Download our official app for seamless payments:
 
-📱 Android: https://play.google.com/store/apps/details?id=com.rhinopaymentservices.rukapay
-🍎 iOS: https://apps.apple.com/ug/app/rukapay/id6748399426
+Android: https://play.google.com/store/apps/details?id=com.rhinopaymentservices.rukapay
+iOS: https://apps.apple.com/ug/app/rukapay/id6748399426
 
 Features:
-💳 Multiple payment methods (MTN, Airtel, Bank)
-📱 Tap-to-Pay with QR codes
-🔐 Bank-level security
-⚡ Real-time transactions
+- Multiple payment methods (MTN, Airtel, Bank)
+- Tap-to-Pay with QR codes
+- Bank-level security
+- Real-time transactions
 
 Join thousands of users enjoying secure, fast mobile payments! 
 
@@ -158,16 +158,16 @@ Need help? Contact us at info@rukapay.co.ug`;
     firstName: string,
     promotion: string
   ): Promise<SmsResponse> {
-    const message = `Hi ${firstName}! 🚀 ${promotion}
+    const message = `Hi ${firstName}! ${promotion}
 
 Download RukaPay app for:
-💳 Multiple payment methods (MTN, Airtel, Bank)
-📱 Tap-to-Pay with QR codes
-🔐 Bank-level security
-⚡ Real-time transactions
+- Multiple payment methods (MTN, Airtel, Bank)
+- Tap-to-Pay with QR codes
+- Bank-level security
+- Real-time transactions
 
-📱 Android: https://play.google.com/store/apps/details?id=com.rhinopaymentservices.rukapay
-🍎 iOS: https://apps.apple.com/ug/app/rukapay/id6748399426
+Android: https://play.google.com/store/apps/details?id=com.rhinopaymentservices.rukapay
+iOS: https://apps.apple.com/ug/app/rukapay/id6748399426
 
 Start your seamless payment journey today!`;
 

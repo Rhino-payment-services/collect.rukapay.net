@@ -38,8 +38,8 @@ try {
 
   // Update manifest.json with proper icon references
   const manifest = {
-    "name": "RukaPay Collect",
-    "short_name": "RukaPay Collect",
+    "name": "RukaProof",
+    "short_name": "RukaProof",
     "description": "Mobile app for ground agents to collect subscriber information",
     "start_url": "/",
     "display": "standalone",
